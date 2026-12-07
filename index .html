@@ -533,10 +533,11 @@
     async function initGuides() {
       renderCategoryTabs();
 
-      const hasConfig =
-        !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
-        !SUPABASE_ANON_KEY.includes("貼上你的_") &&
-        !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+     const hasConfig =
+  SUPABASE_URL.trim().length > 0 &&
+  SUPABASE_ANON_KEY.trim().length > 0 &&
+  !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
+  !SUPABASE_ANON_KEY.includes("貼上你的_");
 
       if (!hasConfig || !window.supabase) {
         allGuides = DEMO_GUIDES;
